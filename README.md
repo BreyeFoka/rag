@@ -1,28 +1,28 @@
-# Hybrid RAG System 🚀
+# Hybrid RAG system
 
-A comprehensive **Retrieval-Augmented Generation (RAG)** system that combines **dense vector search** and **sparse keyword search** for superior document retrieval and question answering. Built with Python, Ollama, and modern AI libraries.
+A comprehensive Retrieval-Augmented Generation (RAG) system that combines dense vector search and sparse keyword search for superior document retrieval and question answering. Built with Python, Ollama, and modern AI libraries.
 
-## 🌟 Features
+## Features
 
-### Core RAG Capabilities
-- **Hybrid Retrieval**: Combines dense (vector similarity) and sparse (BM25) search methods
-- **Multiple Document Formats**: PDF, DOCX, TXT, MD, HTML support
-- **Vector Database**: ChromaDB and FAISS support
-- **Ollama Integration**: Local LLM inference with multiple model support
-- **SQLite Database**: Persistent storage for documents and metadata
+### Core RAG capabilities
+- Hybrid Retrieval: Combines dense (vector similarity) and sparse (BM25) search methods
+- Multiple Document Formats: PDF, DOCX, TXT, MD, HTML support
+- Vector Database: ChromaDB and FAISS support
+- Ollama Integration: Local LLM inference with multiple model support
+- SQLite Database: Persistent storage for documents and metadata
 
 ### Interfaces
-- **REST API**: Complete web API with Flask
-- **Interactive CLI**: Command-line interface for all operations
-- **Batch Processing**: Directory-based document ingestion
+- REST API: Complete web API with Flask
+- Interactive CLI: Command-line interface for all operations
+- Batch Processing: Directory-based document ingestion
 
-### Advanced Features
-- **Configurable Chunking**: Customizable text splitting strategies
-- **Weighted Scoring**: Adjustable dense/sparse retrieval weights
-- **Query Analytics**: Performance tracking and result logging
-- **Index Management**: Rebuild and optimize search indices
+### Advanced features
+- Configurable Chunking: Customizable text splitting strategies
+- Weighted Scoring: Adjustable dense/sparse retrieval weights
+- Query Analytics: Performance tracking and result logging
+- Index Management: Rebuild and optimize search indices
 
-## 🏗️ Architecture
+## Architecture
 
 ```
 ┌─────────────────┐    ┌──────────────────┐    ┌─────────────────┐
@@ -51,7 +51,7 @@ A comprehensive **Retrieval-Augmented Generation (RAG)** system that combines **
                                             └─────────────────┘
 ```
 
-## 🚀 Quick Start
+## Quick start
 
 ### 1. Prerequisites
 
@@ -76,7 +76,7 @@ cd hybrid-rag-system
 pip install -r requirements.txt
 ```
 
-### 3. First Run
+### 3. First run
 
 ```bash
 # Setup system with sample documents and run tests
@@ -89,9 +89,9 @@ This will:
 - Run test queries
 - Display system statistics
 
-### 4. Usage Options
+### 4. Usage options
 
-#### Interactive CLI Mode
+#### Interactive CLI mode
 ```bash
 python main.py cli
 
@@ -103,7 +103,7 @@ Query: help
 Query: quit
 ```
 
-#### Web API Server
+#### Web API server
 ```bash
 python main.py api
 
@@ -111,7 +111,7 @@ python main.py api
 # Access API documentation at /api endpoints
 ```
 
-#### Command-Line Operations
+#### Command-Line operations
 ```bash
 # Add documents
 python main.py cli add ./documents/my_document.pdf
@@ -130,9 +130,9 @@ python main.py cli stats
 python main.py cli rebuild
 ```
 
-## 📚 API Reference
+## API reference
 
-### Query Endpoint
+### Query endpoint
 ```bash
 POST /api/query
 Content-Type: application/json
@@ -143,7 +143,7 @@ Content-Type: application/json
 }
 ```
 
-### Document Upload
+### Document upload
 ```bash
 POST /api/documents
 Content-Type: multipart/form-data
@@ -151,12 +151,12 @@ Content-Type: multipart/form-data
 # Upload file in 'file' field
 ```
 
-### System Statistics
+### System statistics
 ```bash
 GET /api/system/stats
 ```
 
-### Available Endpoints
+### Available endpoints
 - `GET /` - Health check
 - `GET /api/health` - Detailed health status
 - `POST /api/query` - Ask questions
@@ -170,7 +170,7 @@ GET /api/system/stats
 - `POST /api/system/rebuild-indices` - Rebuild indices
 - `GET /api/config` - System configuration
 
-## ⚙️ Configuration
+## Configuration
 
 Edit `config.py` to customize the system:
 
@@ -197,9 +197,9 @@ DENSE_WEIGHT = 0.7
 SPARSE_WEIGHT = 0.3
 ```
 
-## 🔧 Advanced Usage
+## Advanced usage
 
-### Custom Document Processing
+### Custom document processing
 ```python
 from src.hybrid_rag import HybridRAGSystem
 
@@ -218,36 +218,36 @@ hybrid_results = rag.hybrid_retrieval("query", top_k=5)
 response = rag.query("What is AI?", retrieval_method="hybrid")
 ```
 
-### Retrieval Methods Comparison
+### Retrieval methods comparison
 
-1. **Dense Retrieval** (Vector Similarity)
+1. Dense Retrieval (Vector Similarity)
    - Best for: Semantic similarity, conceptual queries
    - Uses: Sentence transformers, vector embeddings
    - Example: "What are the benefits of AI?" → finds semantically similar content
 
-2. **Sparse Retrieval** (BM25)
+2. Sparse Retrieval (BM25)
    - Best for: Exact keyword matches, specific terms
    - Uses: BM25 algorithm, inverted index
    - Example: "Python programming" → finds documents with exact terms
 
-3. **Hybrid Retrieval** (Combined)
+3. Hybrid Retrieval (Combined)
    - Best for: Most queries, balanced relevance
    - Uses: Weighted combination of dense + sparse, after scaling each list's scores to 0–1
    - Example: Combines semantic understanding with keyword precision
    - Why the scaling matters: BM25 scores are unbounded (often 5–15) while vector similarity is 0–1, so adding them raw lets keyword matches outrank everything regardless of the weights. See `src/fusion.py`.
 
-### Database Schema
+### Database schema
 
 The system uses SQLite with the following main tables:
 
-- **documents**: Document metadata (filename, size, status, etc.)
-- **document_chunks**: Text chunks with content and references
-- **search_queries**: Query history and performance metrics
-- **query_results**: Individual search results with relevance scores
+- documents: Document metadata (filename, size, status, etc.)
+- document_chunks: Text chunks with content and references
+- search_queries: Query history and performance metrics
+- query_results: Individual search results with relevance scores
 
-## 🛠️ Development
+## Development
 
-### Project Structure
+### Project structure
 ```
 hybrid-rag-system/
 ├── src/                    # Core system code
@@ -266,30 +266,30 @@ hybrid-rag-system/
 └── README.md             # This file
 ```
 
-### Adding New Document Types
+### Adding new document types
 
 1. Extend `DocumentProcessor` class
 2. Add new loader in `load_document` method
 3. Update `supported_extensions` dictionary
 
-### Customizing Retrieval
+### Customizing retrieval
 
 1. Modify weights in `config.py`
 2. Implement custom reranking in `_combine_and_rerank`
 3. Add new embedding models
 
-### Performance Optimization
+### Performance optimization
 
-1. **Vector Database**: Use FAISS for large datasets
-2. **Chunking**: Adjust `CHUNK_SIZE` based on document types
-3. **Caching**: Implement embedding caching for repeated queries
-4. **Indexing**: Rebuild indices periodically for new documents
+1. Vector Database: Use FAISS for large datasets
+2. Chunking: Adjust `CHUNK_SIZE` based on document types
+3. Caching: Implement embedding caching for repeated queries
+4. Indexing: Rebuild indices periodically for new documents
 
-## 🔍 Troubleshooting
+## Troubleshooting
 
-### Common Issues
+### Common issues
 
-1. **Ollama Connection Error**
+1. Ollama Connection Error
    ```bash
    # Start Ollama server
    ollama serve
@@ -301,7 +301,7 @@ hybrid-rag-system/
    ollama pull llama2
    ```
 
-2. **Import Errors**
+2. Import Errors
    ```bash
    # Reinstall dependencies
    pip install -r requirements.txt
@@ -310,45 +310,45 @@ hybrid-rag-system/
    python --version
    ```
 
-3. **Memory Issues**
+3. Memory Issues
    - Reduce `CHUNK_SIZE` in config
    - Use FAISS instead of ChromaDB
    - Process documents in smaller batches
 
-4. **Slow Queries**
+4. Slow Queries
    - Reduce `TOP_K_DENSE` and `TOP_K_SPARSE`
    - Use smaller embedding models
    - Implement query caching
 
-### Performance Tips
+### Performance tips
 
 - Use SSD storage for vector databases
 - Allocate sufficient RAM for embeddings
 - Consider GPU acceleration for large models
 - Monitor system resources during indexing
 
-## 📊 System Requirements
+## System requirements
 
-### Minimum Requirements
+### Minimum requirements
 - Python 3.8+
 - 4GB RAM
 - 2GB disk space
 - Ollama compatible system
 
-### Recommended Requirements
+### Recommended requirements
 - Python 3.10+
 - 8GB+ RAM
 - SSD storage
 - GPU for large models (optional)
 
-## 🤝 Contributing
+## Contributing
 
 1. Fork the repository
 2. Create a feature branch
 3. Make changes and add tests
 4. Submit a pull request
 
-### Development Setup
+### Development setup
 ```bash
 # Install development dependencies
 pip install -r requirements.txt
@@ -361,21 +361,21 @@ black src/
 isort src/
 ```
 
-## 📄 License
+## License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-## 🙏 Acknowledgments
+## Acknowledgments
 
-- **Ollama** for local LLM inference
-- **ChromaDB** for vector database
-- **LangChain** for document processing
-- **Sentence Transformers** for embeddings
-- **Flask** for web API
+- Ollama for local LLM inference
+- ChromaDB for vector database
+- LangChain for document processing
+- Sentence Transformers for embeddings
+- Flask for web API
 
 ---
 
-## 📞 Support
+## Support
 
 For questions and support:
 
@@ -384,4 +384,4 @@ For questions and support:
 3. Create a new issue with details
 4. Join community discussions
 
-**Happy RAG-ing! 🎉**
+Happy RAG-ing! 
