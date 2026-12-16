@@ -1,6 +1,6 @@
 # Hybrid RAG system
 
-A comprehensive Retrieval-Augmented Generation (RAG) system that combines dense vector search and sparse keyword search for superior document retrieval and question answering. Built with Python, Ollama, and modern AI libraries.
+A retrieval-augmented generation (RAG) system that answers questions about your documents. It combines keyword search (BM25) with vector search, then sends the best passages to a local model through Ollama, so nothing leaves your machine.
 
 ## Features
 
